@@ -1,0 +1,212 @@
+Spreadsheet Generation — Post-Processing Instructions
+
+PURPOSE
+After Pass 2 produces the documentary cut sheet in markdown, convert it into a production-ready .xlsx spreadsheet with the following tabs. This is a formatting task, not a creative task.
+
+TAB 1: CUT SHEET (Editor's primary working view)
+Columns:
+Column
+Width
+Content
+A: #
+5
+Row number
+B: SECTION
+20
+Section title (only on section header rows)
+C: TYPE
+8
+VO / IP / GAP / ALT
+D: TIMESTAMP
+22
+HH:MM:SS–HH:MM:SS
+E: CONTENT
+65
+Verbatim quote (IP/ALT) or narration text (VO)
+F: TONE
+28
+Emotion — intensity
+G: EST. SEC
+12
+Estimated duration in seconds
+H: CUMULATIVE
+14
+Running cumulative time (on RUNTIME rows only)
+I: EDITOR NOTES
+50
+Inline notes, trim points, laugh flags, references to Appendix F/G
+
+Row types and formatting:
+Row Type
+Fill Color
+Font
+Trigger
+Section Header
+#2E75B6 (blue)
+White, bold
+Every new section title
+VO
+#E8F0FE (light blue)
+Blue italic
+TYPE = VO
+IP
+#FFFFFF (white)
+Black regular
+TYPE = IP
+ALT
+#FFF3E0 (light orange)
+Gray italic
+TYPE = ALT
+GAP
+#FFCDD2 (light red)
+Red bold
+TYPE = GAP
+Runtime Tally
+#E8F5E9 (light green)
+Green bold
+End of each section
+
+Features:
+Freeze row 1 (headers)
+Auto-filter on all columns
+Wrap text on columns E and I
+
+TAB 2: SHOW BRANDING TAKES (from Appendix F)
+Columns:
+Column
+Width
+Content
+A: SHOW
+20
+Next Level CEO / Legacy Makers / Woman in Power
+B: TAKE #
+8
+Take 1, Take 2, etc.
+C: TIMESTAMP
+22
+HH:MM:SS–HH:MM:SS
+D: VERBATIM QUOTE
+65
+Full quote exactly as transcribed
+E: QUALITY
+18
+Clean / Stumble / Coached / Incomplete / False start
+F: CAMERA
+18
+Looked at camera / Looked at director / Unknown
+G: RECOMMENDED
+14
+★ RECOMMENDED on best take per show, blank otherwise
+H: NOTES
+45
+Additional quality/usage notes
+
+Formatting:
+★ RECOMMENDED rows get gold fill (#FFF8E1)
+Group rows by show name with show header rows in blue (#2E75B6)
+
+TAB 3: ALTERNATIVE TAKES (from Appendix G)
+Columns:
+Column
+Width
+Content
+A: TOPIC
+22
+Topic label (e.g., "Self-Introduction," "First Time Entering Cafe")
+B: TAKE #
+8
+Take 1, Take 2, etc.
+C: TIMESTAMP
+22
+HH:MM:SS–HH:MM:SS
+D: QUOTE (first 100 chars)
+55
+First 100 characters of verbatim quote
+E: WORD COUNT
+12
+Approximate word count
+F: TONE
+28
+Emotion — intensity
+G: STATUS
+20
+★ SELECTED / Alt (close) / Weaker / Backup
+H: SELECTION RATIONALE
+50
+Why this take won or lost (reference 5-point framework)
+
+Formatting:
+★ SELECTED rows get light blue fill (#E8F0FE)
+Group rows by topic with topic header rows
+Alt (close) rows get light orange fill (#FFF3E0)
+
+TAB 4: KNOWLEDGE GAPS (from Appendix E)
+Columns:
+Column
+Width
+Content
+A: REFERENCE
+28
+Person/place/term/event referenced
+B: WHY VIEWER WOULDN'T KNOW
+42
+Brief explanation
+C: HOW ADDRESSED
+42
+VO text or "self-explained" or "not addressed"
+D: STATUS
+14
+✅ Covered / ⚠️ Minor gap / ❌ Unaddressed
+
+
+TAB 5: MUSIC & SCORE (from Appendix D)
+Columns:
+Column
+Width
+Content
+A: SECTION
+24
+Section title from cut sheet
+B: MUSIC BED
+28
+Instrument/mood description
+C: NOTES
+55
+Specific guidance, silence cues, tempo changes
+
+Formatting:
+SILENCE / NO SCORE entries get red text and light red fill (#FFCDD2)
+
+TAB 6: EXCLUDED CONTENT (from Appendix A)
+Columns:
+Column
+Width
+Content
+A: TIMESTAMP
+22
+HH:MM:SS–HH:MM:SS
+B: CONTENT TAG
+25
+Short label
+C: WORD COUNT
+12
+Approximate
+D: EMOTIONAL WEIGHT
+16
+informational / light / mid / heavy
+E: REASON EXCLUDED
+50
+Why it was cut
+F: RECONSIDER?
+14
+Yes / No / If runtime allows
+
+
+GENERAL SPREADSHEET RULES
+Font: Arial throughout
+Header row: dark blue fill (#1B2A4A), white bold text, centered
+All data cells: thin gray borders (#CCCCCC)
+All content columns: wrap text enabled, top-aligned
+No formulas needed (all values are static from the cut sheet)
+File name format: [subject_last_name]_cut_sheet.xlsx
+

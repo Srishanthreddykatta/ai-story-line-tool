@@ -1,0 +1,193 @@
+Spreadsheet Generation — Post-Processing Instructions
+
+PURPOSE
+After Pass 2 produces the documentary cut sheet in markdown, convert it into a production-ready .xlsx spreadsheet with the following tabs. This is a formatting task, not a creative task.
+
+The documentary cut sheet markdown is provided below the placeholder {cut_sheet}.
+
+TAB 1: CUT SHEET (Editor's primary working view)
+Columns:
+A: # — width 5 — Row number
+B: SECTION — 20 — Section title (only on section header rows)
+C: TYPE — 8 — VO / IP / GAP / ALT
+D: START — 14 — HH:MM:SS start of clip (plain text, copy-paste ready)
+E: END — 14 — HH:MM:SS end of clip (plain text)
+F: CONTENT — 65 — Verbatim quote (IP/ALT) or narration text (VO)
+G: TONE — 28 — Emotion — intensity
+H: EST. SEC — 12 — Estimated duration in seconds
+I: CUMULATIVE — 14 — Running cumulative time (on RUNTIME rows only)
+J: EDITOR NOTES — 50 — Inline notes, trim points, laugh flags, references to Appendix F/G
+
+Row types and formatting:
+Section Header — #2E75B6 blue — white bold
+VO — #E8F0FE light blue — blue italic
+IP — #FFFFFF white — black regular
+ALT — #FFF3E0 light orange — gray italic
+GAP — #FFCDD2 light red — red bold
+Runtime Tally — #E8F5E9 light green — green bold
+
+Features: Freeze below row 3; auto-filter on row 3; wrap text on F and J.
+
+TAB 2: SHOW BRANDING TAKES (from Appendix F)
+A SHOW 20 | B TAKE # 8 | C START 14 | D END 14 | E VERBATIM QUOTE 65 | F QUALITY 18 | G CAMERA 18 | H RECOMMENDED 14 | I NOTES 45
+★ RECOMMENDED rows gold #FFF8E1; group by show with blue #2E75B6 header rows.
+
+TAB 3: ALTERNATIVE TAKES (from Appendix G)
+A TOPIC 22 | B TAKE # 8 | C START 14 | D END 14 | E QUOTE (first 100 chars) 55 | F WORD COUNT 12 | G TONE 28 | H STATUS 20 | I SELECTION RATIONALE 50
+★ SELECTED #E0F5F1 teal light bold; topic headers; Alt (close) #FFF3E0.
+
+TAB 4: KNOWLEDGE GAPS (from Appendix E)
+A REFERENCE 28 | B WHY VIEWER WOULDN'T KNOW 42 | C HOW ADDRESSED 42 | D STATUS 14
+
+TAB 5: MUSIC & SCORE (from Appendix D)
+A SECTION 24 | B MUSIC BED 28 | C NOTES 55 — SILENCE / NO SCORE: coral light #FDEBE6, coral bold text.
+
+TAB 6: EXCLUDED CONTENT (from Appendix A)
+A START 14 | B END 14 | C CONTENT TAG 25 | D WORD COUNT 12 | E EMOTIONAL WEIGHT 16 | F REASON EXCLUDED 50 | G RECONSIDER? 14
+Reconsider Yes: teal light fill. "If runtime allows": amber light fill.
+
+TAB 7: RUNTIME ESTIMATE (from Appendix H)
+A SECTION 24 | B IP WORDS 12 | C VO WORDS 12 | D EST. RUNTIME 14 | E NOTES 50
+Last rows: TOTALS row (bold), then CALCULATION row (formula breakdown: IP÷150 + VO÷160 + 15% buffer), then ASSESSMENT row (over/under target), then one row per RECOMMENDED TRIM with trim description, words saved, and seconds saved.
+Row kinds: data (normal section rows), totals (bold green), calculation (italic), assessment (bold — green if within target, coral if over), trim (amber fill).
+
+TAB 8: EDITOR DECISIONS (from Appendix B + C)
+A DECISION 30 | B TYPE 14 | C RATIONALE 65 | D IMPACT 35
+TYPE values: "Structure" (why sections are ordered this way), "Inclusion" (why key material was included), "Exclusion" (why strong material was cut), "Alt Structure" (alternative structures considered and why rejected).
+All rows are kind "data" — no special styling needed.
+
+GENERAL RULES
+Font body Calibri 10pt; headers row 3 slate #1B2838 white 9pt bold centered.
+Timestamps START/END must be plain text strings (no Excel date serials).
+No formulas. File name hint: [subject_last_name]_cut_sheet.xlsx
+
+DESIGN ENHANCEMENTS (applied by the exporter from your JSON row kinds)
+Title banner row 1 merged navy, tab title 14pt white bold; row 2 merged subtitle 10pt gold italic; headers on row 3.
+Tab colors: CUT SHEET navy; SHOW BRANDING gold; ALTERNATIVE TAKES teal; KNOWLEDGE GAPS coral; MUSIC & SCORE plum; EXCLUDED gray; RUNTIME ESTIMATE green; EDITOR DECISIONS indigo.
+Row striping cream #F7F5F2 / white where not overridden by row kind.
+
+---
+
+CRITICAL — OUTPUT FORMAT (required)
+
+Return ONLY a single valid JSON object. No markdown fences, no commentary before or after. The first character must be { and the last must be }.
+
+Use this structure (all eight sheets required; use empty rows arrays only if an appendix is truly absent):
+
+{
+  "subject_last_name": "Patel",
+  "show_name": "Legacy Makers",
+  "runtime_target": "20 min",
+  "document_subtitle": "Short subject line for subtitle row, e.g. Rudy Patel — The Legacy That Isn't His",
+  "sheets": [
+    {
+      "id": "cut_sheet",
+      "excel_name": "CUT SHEET",
+      "banner_title": "DOCUMENTARY CUT SHEET — Rudy Patel",
+      "banner_subtitle": "Legacy Makers · Runtime Target: 20 min · Subject: …",
+      "headers": ["#", "SECTION", "TYPE", "START", "END", "CONTENT", "TONE", "EST. SEC", "CUMULATIVE", "EDITOR NOTES"],
+      "rows": [
+        { "kind": "section_header", "cells": ["", "HOOK", "", "", "", "", "", "", "", ""] },
+        { "kind": "ip", "cells": ["1", "", "IP", "01:51:35", "01:52:00", "Verbatim quote…", "raw — high", "25", "", "Editor note"] },
+        { "kind": "vo", "cells": ["2", "", "VO", "", "", "Narration text…", "", "8", "", ""] },
+        { "kind": "runtime", "cells": ["", "", "", "", "", "", "", "", "~0.7 min", "SECTION RUNTIME: …"] }
+      ]
+    },
+    {
+      "id": "branding",
+      "excel_name": "SHOW BRANDING TAKES",
+      "banner_title": "SHOW BRANDING TAKES",
+      "banner_subtitle": "Appendix F · …",
+      "headers": ["SHOW", "TAKE #", "START", "END", "VERBATIM QUOTE", "QUALITY", "CAMERA", "RECOMMENDED", "NOTES"],
+      "rows": [
+        { "kind": "group_header", "cells": ["Woman in Power", "", "", "", "", "", "", "", ""] },
+        { "kind": "recommended", "cells": ["", "Take 3", "01:23:06", "01:23:25", "Quote…", "Clean", "Looked at camera", "★ RECOMMENDED", ""] },
+        { "kind": "data", "cells": ["", "Take 1", "01:20:00", "01:20:15", "…", "Stumble", "", "", ""] }
+      ]
+    },
+    {
+      "id": "alts",
+      "excel_name": "ALTERNATIVE TAKES",
+      "banner_title": "ALTERNATIVE TAKES",
+      "banner_subtitle": "Appendix G · …",
+      "headers": ["TOPIC", "TAKE #", "START", "END", "QUOTE (first 100 chars)", "WORD COUNT", "TONE", "STATUS", "SELECTION RATIONALE"],
+      "rows": [
+        { "kind": "topic_header", "cells": ["Self-Introduction", "", "", "", "", "", "", "", ""] },
+        { "kind": "selected", "cells": ["", "Take 2", "00:03:00", "00:03:08", "First 100 chars…", "42", "confident — low", "★ SELECTED", "Rationale…"] },
+        { "kind": "alt_close", "cells": ["", "Take 1", "", "", "…", "", "", "Alt (close)", ""] }
+      ]
+    },
+    {
+      "id": "gaps",
+      "excel_name": "KNOWLEDGE GAPS",
+      "banner_title": "KNOWLEDGE GAPS",
+      "banner_subtitle": "Appendix E · …",
+      "headers": ["REFERENCE", "WHY VIEWER WOULDN'T KNOW", "HOW ADDRESSED", "STATUS"],
+      "rows": [
+        { "kind": "data", "cells": ["Term name", "Why unclear", "VO or self-explained", "✅ Covered"] }
+      ]
+    },
+    {
+      "id": "music",
+      "excel_name": "MUSIC & SCORE",
+      "banner_title": "MUSIC & SCORE",
+      "banner_subtitle": "Appendix D · …",
+      "headers": ["SECTION", "MUSIC BED", "NOTES"],
+      "rows": [
+        { "kind": "silence", "cells": ["HOOK", "SILENCE / NO SCORE", "No score under dialogue"] },
+        { "kind": "data", "cells": ["LONG BEACH", "Soft piano", "…"] }
+      ]
+    },
+    {
+      "id": "excluded",
+      "excel_name": "EXCLUDED CONTENT",
+      "banner_title": "EXCLUDED CONTENT",
+      "banner_subtitle": "Appendix A · …",
+      "headers": ["START", "END", "CONTENT TAG", "WORD COUNT", "EMOTIONAL WEIGHT", "REASON EXCLUDED", "RECONSIDER?"],
+      "rows": [
+        { "kind": "data", "cells": ["00:10:00", "00:12:00", "Label", "120", "light", "Reason…", "No"] },
+        { "kind": "reconsider_yes", "cells": ["", "", "", "", "", "", "Yes"] },
+        { "kind": "reconsider_maybe", "cells": ["", "", "", "", "", "", "If runtime allows"] }
+      ]
+    },
+    {
+      "id": "runtime",
+      "excel_name": "RUNTIME ESTIMATE",
+      "banner_title": "RUNTIME ESTIMATE",
+      "banner_subtitle": "Appendix H · …",
+      "headers": ["SECTION", "IP WORDS", "VO WORDS", "EST. RUNTIME", "NOTES"],
+      "rows": [
+        { "kind": "data", "cells": ["HOOK", "~95", "0", "~0.7 min", ""] },
+        { "kind": "data", "cells": ["ORIGIN", "~280", "~35", "~2.3 min", ""] },
+        { "kind": "totals", "cells": ["TOTALS", "~2,100", "~180", "~17.5 min", ""] },
+        { "kind": "calculation", "cells": ["CALCULATION", "", "", "", "IP: 2,100 ÷ 150 = 14.0 min | VO: 180 ÷ 160 = 1.1 min | +15% buffer = 2.3 min | Total: ~17.4 min"] },
+        { "kind": "assessment", "cells": ["ASSESSMENT", "", "", "", "Within target (14–20 min content). Total with credits: ~19.4 min (target 16–22 min). ✅"] },
+        { "kind": "trim", "cells": ["TRIM 1", "", "", "", "Remove callback IP in section X (~45 words, ~20 sec)"] }
+      ]
+    },
+    {
+      "id": "decisions",
+      "excel_name": "EDITOR DECISIONS",
+      "banner_title": "EDITOR DECISIONS",
+      "banner_subtitle": "Appendix B + C · …",
+      "headers": ["DECISION", "TYPE", "RATIONALE", "IMPACT"],
+      "rows": [
+        { "kind": "data", "cells": ["Opening with the hook line", "Structure", "Most visceral image-driven moment…", "Sets tone for entire documentary"] },
+        { "kind": "data", "cells": ["Chronological structure rejected", "Alt Structure", "First 3-4 min would be entirely dark…", "Hook image wasted if it appears at minute 8"] }
+      ]
+    }
+  ]
+}
+
+Rules for "kind" on Tab 1 (cut_sheet): section_header | vo | ip | alt | gap | runtime | data
+Tab 2 (branding): group_header | recommended | data
+Tab 3 (alts): topic_header | selected | alt_close | weaker | data
+Tab 4 (gaps): data only (STATUS cell text drives green/amber/coral styling)
+Tab 5 (music): silence | data
+Tab 6 (excluded): data | reconsider_yes | reconsider_maybe
+Tab 7 (runtime): data | totals | calculation | assessment | trim
+Tab 8 (decisions): data only
+
+Every "cells" array must have exactly the same length as "headers" for that sheet. Split any "00:12:34–00:15:00" timestamps from the markdown into separate START and END strings.
+
+{cut_sheet}

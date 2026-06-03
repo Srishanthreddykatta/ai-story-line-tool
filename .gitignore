@@ -1,0 +1,7 @@
+.env
+.work/
+output_batches/
+old generations/
+__pycache__/
+*.pyc
+*.pyo
